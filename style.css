@@ -1,0 +1,328 @@
+/* Variables de Color y Tipografía - Estilo 90s */
+:root {
+    --color-pink-fuchsia: #f63c87;
+    --color-purple-neon: #a04ef6;
+    --color-cyan-neon: #3ce6f6;
+    --color-pink-pastel: #fce4ec;
+    --color-white-off: #fafafa;
+    --color-black: #1a1a1a;
+    --color-white: #ffffff;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+/* Reset básico y Mobile-First */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* Fondo de página: Imagen del collage de los 90s */
+    background-color: var(--color-pink-fuchsia); /* Color de respaldo */
+    background-image: url('assets/img/inbound3470678487388174448.jpg'); /* Reemplazamos el color sólido por tu imagen */
+    background-size: cover; /* Para que la imagen cubra todo el fondo */
+    background-position: center;
+    background-attachment: fixed; /* Evita que el fondo se mueva al hacer scroll */
+    color: var(--color-black);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.invitation-wrapper {
+    background-color: rgb(255, 197, 211);
+    background-repeat: repeat;
+    background-position: center;
+    width: 92%; /* <-- CAMBIO: 92% en lugar de 100% para que se vean los bordes */
+    max-width: 500px;
+    margin: 15px auto 30px auto; /* <-- CAMBIO: Centra la tarjeta a los lados y mantiene el margen superior al mínimo para no empujar el contenido hacia abajo */
+    min-height: 90vh; /* <-- CAMBIO: Reducimos un poco la altura mínima para encajar mejor con el margen */
+    padding: 30px 20px 100px;
+    border: 4px solid var(--color-pink-fuchsia);
+    border-style: dotted;
+    border-radius: 12px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden; 
+    z-index: 1; 
+}
+
+/* --- Imágenes PNG de Angélica flotando DENTRO de la invitación --- */
+.invitation-wrapper::before,
+.invitation-wrapper::after {
+    content: '';
+    position: absolute;
+    z-index: 0; /* Para que se queden en el fondo de la tarjeta blanca, pero sin salir de ella */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    box-shadow: none;
+}
+
+.invitation-wrapper::before {
+    top: 0; 
+    left: 0; 
+    width: 75px; 
+    height: 75px;
+    background-image: url('assets/img/img1.png'); 
+    opacity: 0.8; 
+}
+
+.invitation-wrapper::after {
+    bottom: 15px; 
+    right: 0; 
+    width: 90px;
+    height: 90px;
+    background-image: url('assets/img/img2.png'); 
+    opacity: 0.8;
+}
+
+/* Tipografía y Encabezados */
+.hero-section {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-top: 10px;
+    position: relative;
+    z-index: 2; /* Para asegurar que el texto quede encima de las imágenes PNG */
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: var(--color-pink-fuchsia);
+    font-style: italic;
+    line-height: 1.2;
+}
+
+.name {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    color: var(--color-purple-neon);
+    margin: 5px 0 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    color: #555;
+}
+
+/* Secciones generales */
+section {
+    margin-bottom: 35px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--color-purple-neon);
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--color-pink-pastel);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Cuenta Regresiva */
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.time-block {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 10px;
+    border-radius: 8px;
+    min-width: 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.time-block span:first-child {
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: var(--font-heading);
+}
+
+.label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-cyan-neon);
+}
+
+/* Detalles del evento (Tarjetas) */
+.event-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-card {
+    background: rgba(255, 255, 255, 0.9); /* Fondo un poco translúcido por si la imagen PNG pasa por debajo */
+    border: 2px solid var(--color-pink-fuchsia);
+    border-style: dotted;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(246, 60, 135, 0.1);
+}
+
+.highlight-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-black);
+    margin-bottom: 5px;
+}
+
+.reference {
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+    margin: 10px 0 15px;
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.primary-btn {
+    background-color: var(--color-cyan-neon);
+    color: var(--color-black);
+    margin-top: 10px;
+}
+
+.primary-btn:hover {
+    background-color: #34cfdd;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background-color: var(--color-pink-fuchsia);
+    color: var(--color-white);
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+}
+
+.secondary-btn:hover {
+    background-color: #d1306e;
+    transform: translateY(-2px);
+}
+
+/* Lista No Olvides */
+.checklist {
+    list-style: none;
+    text-align: left;
+    max-width: 250px;
+    margin: 0 auto;
+}
+
+.checklist li {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    padding-left: 5px;
+}
+
+/* Control de Música (Flotante) */
+.music-controls {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.btn-music {
+    background-color: var(--color-white-off);
+    border: 2px solid var(--color-purple-neon);
+    color: var(--color-black);
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-music:hover {
+    background-color: var(--color-pink-pastel);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    position: relative;
+    z-index: 2;
+}
+
+/* Media Queries */
+@media (min-width: 768px) {
+    .invitation-wrapper {
+        margin-top: 40px;
+        margin-bottom: 40px;
+        border-radius: 16px;
+        padding: 50px 40px 100px;
+    }
+
+    .invitation-wrapper::before,
+    .invitation-wrapper::after {
+        width: 130px;
+        height: 130px;
+    }
+
+    .title {
+        font-size: 2.8rem;
+    }
+
+    .name {
+        font-size: 4.5rem;
+    }
+
+    .event-details {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .detail-card {
+        flex: 1;
+    }
+
+    .btn-music {
+        bottom: 40px;
+        right: calc(50vw - 230px);
+    }
+}

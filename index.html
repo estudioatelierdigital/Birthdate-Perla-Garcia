@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Perla</title>
+    
+    <meta name="author" content="Estudio Atelier Digital">
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="invitation-wrapper">
+        <header class="hero-section">
+            <h1 class="title">Feliz Cumpleaños</h1>
+            <h2 class="name">Perla</h2>
+            <p class="subtitle">¡Acompáñame a festejar mi cumple número 32!</p>
+        </header>
+
+        <section class="countdown-container">
+            <h3 class="section-title">Faltan:</h3>
+            <div id="countdown" class="timer">
+                <div class="time-block"><span id="days">00</span><span class="label">Días</span></div>
+                <div class="time-block"><span id="hours">00</span><span class="label">Horas</span></div>
+                <div class="time-block"><span id="minutes">00</span><span class="label">Min</span></div>
+                <div class="time-block"><span id="seconds">00</span><span class="label">Seg</span></div>
+            </div>
+        </section>
+
+        <section class="event-details">
+            <div class="detail-card">
+                <h3 class="section-title">¿Cuándo?</h3>
+                <p class="highlight-text">10 de Octubre de 2026</p>
+                <p>6:00 PM</p>
+            </div>
+            
+            <div class="detail-card">
+                <h3 class="section-title">¿Dónde?</h3>
+                <p>Av Hermenegildo Galeana 117A<br>Xaltocan, Xochimilco, 16090<br>Ciudad de México, CDMX</p>
+                <p class="reference">Referencia: Frente al autolavado Galeana</p>
+                <a href="https://maps.app.goo.gl/vKxj9GNgXopSXcnt8?g_st=ac" target="_blank" rel="noopener noreferrer" class="btn primary-btn">Abrir en Google Maps</a>
+            </div>
+        </section>
+
+        <section class="reminders">
+            <h3 class="section-title">No olvides:</h3>
+            <ul class="checklist">
+                <li>✨ Tu outfit favorito</li>
+                <li>💃 Las ganas de bailar y cantar</li>
+                <li>🎁 Traer regalo</li>
+                <li>💊 Riopan</li>
+            </ul>
+        </section>
+
+        <section class="rsvp">
+            <button id="rsvp-btn" class="btn secondary-btn">Confirma tu asistencia</button>
+        </section>
+
+        <div class="music-controls">
+            <button id="music-toggle" class="btn-music" aria-label="Reproducir música">
+                <span id="music-icon">🎵</span>
+            </button>
+            <audio id="bg-music" loop preload="auto">
+                <source src="assets/music/music.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
